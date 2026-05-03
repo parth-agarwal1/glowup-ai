@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowUp AI — AI-Powered Skin Analysis & Personalized Skincare</title>
+  <meta name="description" content="Discover your skin's unique story with AI-powered analysis. Get personalized skincare routines based on 14+ skin metrics. Powered by Perfect Corp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-state="hero">
+
+  <!-- ═══ Animated Background ═══ -->
+  <div class="bg-mesh"></div>
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav" id="navbar">
+    <div class="nav__logo">
+      <span class="nav__logo-icon">✦</span>
+      GlowUp<span class="nav__logo-accent">AI</span>
+    </div>
+    <div class="nav__badge">Powered by Perfect Corp</div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 1: HERO / LANDING                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero" class="section section--active">
+    <div class="hero">
+      <div class="hero__content">
+        <div class="hero__pill">✨ AI-Powered Skin Analysis</div>
+        <h1 class="hero__title">
+          Discover Your<br>
+          <span class="gradient-text">Skin's Story</span>
+        </h1>
+        <p class="hero__subtitle">
+          Upload a selfie and let our AI analyze 14+ skin concerns and create a personalized skincare routine — all in seconds.
+        </p>
+        <button id="start-btn" class="btn btn--primary btn--lg">
+          <span>Start Your Analysis</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="hero__features">
+        <div class="feature-pill"><span class="feature-pill__icon">🔬</span> 14+ Skin Metrics</div>
+        <div class="feature-pill"><span class="feature-pill__icon">🤖</span> AI-Powered</div>
+        <div class="feature-pill"><span class="feature-pill__icon">💊</span> Personalized Routine</div>
+        <div class="feature-pill"><span class="feature-pill__icon">⚡</span> Instant Results</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 2: UPLOAD                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="upload-section" class="section">
+    <div class="upload">
+      <button id="back-to-hero" class="btn btn--ghost btn--back">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <h2 class="section__title">Upload Your Selfie</h2>
+      <p class="section__subtitle">Take or upload a clear, front-facing photo for the best results</p>
+
+      <!-- Drop Zone & Camera -->
+      <div class="upload-methods" id="upload-methods">
+        <div class="dropzone" id="drop-zone">
+          <div class="dropzone__content">
+            <div class="dropzone__icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M6 34l10-10 6 6 8-8 12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="dropzone__text">Drag & drop your photo</p>
+            <p class="dropzone__hint">or click to browse</p>
+          </div>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        
+        <div class="camera-btn" id="open-camera-btn">
+          <div class="camera-btn__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <p class="camera-btn__text">Take Photo</p>
+        </div>
+      </div>
+
+      <!-- Live Camera View (hidden initially) -->
+      <div class="camera-view" id="camera-container" style="display:none;">
+        <div class="camera-view__frame">
+          <video id="camera-video" autoplay playsinline></video>
+          <div class="camera-view__overlay">
+            <div class="face-guide"></div>
+          </div>
+        </div>
+        <div class="camera-view__actions">
+          <button id="capture-btn" class="btn btn--primary btn--lg">
+            <span class="capture-icon"></span> Capture
+          </button>
+          <button id="close-camera-btn" class="btn btn--ghost">Cancel</button>
+        </div>
+        <canvas id="camera-canvas" style="display:none;"></canvas>
+      </div>
+
+      <!-- Image Preview (hidden initially) -->
+      <div class="preview" id="preview-container" style="display:none;">
+        <div class="preview__frame">
+          <img id="preview-img" alt="Your photo preview">
+          <div class="preview__overlay">
+            <span>Photo captured</span>
+          </div>
+        </div>
+        
+        <div class="quality-checks" id="quality-checks" style="display:none;">
+          <div class="quality-check-item" id="check-size"><span class="quality-check-icon">⏳</span> Checking resolution...</div>
+          <div class="quality-check-item" id="check-light"><span class="quality-check-icon">⏳</span> Checking lighting...</div>
+        </div>
+
+        <div class="preview__actions">
+          <button id="analyze-btn" class="btn btn--primary btn--lg">
+            <span>Analyze My Skin</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM15 15l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="change-photo-btn" class="btn btn--ghost">Change Photo</button>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips">
+        <h3 class="tips__title">📋 Tips for best results</h3>
+        <div class="tips__grid">
+          <div class="tip">💡 Good, even lighting</div>
+          <div class="tip">😊 Front-facing, neutral expression</div>
+          <div class="tip">👓 Remove glasses & accessories</div>
+          <div class="tip">💇 Keep hair away from face</div>
+          <div class="tip tip--important">🔍 Face must fill 60%+ of the frame — use a close-up selfie!</div>
+          <div class="tip">📐 Minimum 480px image width</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 3: ANALYZING                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="analyzing-section" class="section">
+    <div class="analyzing">
+      <div class="analyzing__frame">
+        <img id="scan-img" alt="Analyzing your skin">
+        <div class="scan-line"></div>
+        <div class="scan-corner scan-corner--tl"></div>
+        <div class="scan-corner scan-corner--tr"></div>
+        <div class="scan-corner scan-corner--bl"></div>
+        <div class="scan-corner scan-corner--br"></div>
+      </div>
+      <h2 class="analyzing__title">Analyzing Your Skin</h2>
+      <p class="analyzing__status" id="analysis-status">Preparing image...</p>
+      <div class="progress">
+        <div class="progress__bar" id="analysis-progress"></div>
+      </div>
+      <div class="analyzing__facts" id="analysis-facts">
+        <p>💡 Your skin is your body's largest organ.</p>
+      </div>
+
+      <!-- Skeletons (hidden by default, shown during analysis) -->
+      <div class="skeletons" id="analysis-skeletons" style="display:none;">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton-grid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 4: RESULTS                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="results-section" class="section">
+    <div class="results">
+      <!-- Header with Overall Score -->
+      <div class="results__header">
+        <div class="results__header-left">
+          <h2 class="section__title">Your Skin Analysis</h2>
+          <p class="section__subtitle">Powered by Perfect Corp AI</p>
+          <div class="results__meta" id="results-meta"></div>
+        </div>
+        <div class="score-ring" id="overall-score">
+          <svg viewBox="0 0 120 120" class="score-ring__svg">
+            <circle cx="60" cy="60" r="52" class="score-ring__bg"/>
+            <circle cx="60" cy="60" r="52" class="score-ring__fill" id="score-circle"/>
+          </svg>
+          <div class="score-ring__inner">
+            <div class="score-ring__value" id="score-value">0</div>
+            <div class="score-ring__unit">/100</div>
+          </div>
+          <div class="score-ring__label">Skin Health Score</div>
+        </div>
+      </div>
+
+      <!-- Concern Cards & Face Map -->
+      <div class="results__layout">
+        <!-- Sidebar (Visuals & Persona) -->
+        <div class="results__sidebar">
+          
+          <div class="results__visual-box">
+            <!-- Tabs for Visuals -->
+            <div class="visual-tabs">
+              <button class="visual-tab active" data-tab="heatmap">Heatmap</button>
+              <button class="visual-tab" data-tab="simulation">Simulation</button>
+            </div>
+            
+            <!-- Heatmap View -->
+            <div class="visual-view active" id="view-heatmap">
+              <div class="heatmap-container" id="heatmap-container">
+                <img id="results-base-img" class="heatmap-base" alt="Your photo">
+                <!-- Mask overlays will be injected here -->
+              </div>
+              <p class="visual-hint">Hover over concern cards to see problem areas</p>
+            </div>
+            
+            <!-- Simulation View (Before/After) -->
+            <div class="visual-view" id="view-simulation">
+              <div class="ba-slider" id="ba-slider">
+                <img id="ba-before" class="ba-before" alt="Before">
+                <div class="ba-after-wrapper" id="ba-after-wrapper">
+                  <img id="ba-after" class="ba-after" alt="After (Simulated)">
+                </div>
+                <div class="ba-handle" id="ba-handle">
+                  <div class="ba-handle-line"></div>
+                  <div class="ba-handle-btn">↔</div>
+                </div>
+              </div>
+              <p class="visual-hint">Slide to see your simulated improved skin</p>
+            </div>
+          </div>
+
+          <h3 class="results__section-title" style="margin-top: 32px;">Your Skin Persona</h3>
+          <div id="persona-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Main Content (Cards) -->
+        <div class="results__main">
+          <h3 class="results__section-title">Skin Concerns Breakdown</h3>
+          <div class="concerns-grid" id="concerns-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <h3 class="results__section-title">Your Personalized Routine</h3>
+      <div class="routines" id="routines-container">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Key Ingredients -->
+      <h3 class="results__section-title">Key Ingredients For You</h3>
+      <div class="ingredients" id="ingredients-container">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Actions -->
+      <div class="results__actions" style="margin-top: 40px; display: flex; gap: 16px; justify-content: center;">
+        <button id="download-pdf-btn" class="btn btn--ghost">📥 Download PDF Report</button>
+        <button id="retry-btn" class="btn btn--primary btn--lg">Analyze Another Photo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 5: ERROR                            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="error-section" class="section">
+    <div class="error-page">
+      <div class="error-page__icon">😔</div>
+      <h2 class="error-page__title">Couldn't Analyze Photo</h2>
+      <p class="error-page__message" id="error-message">An unexpected error occurred. Please try again.</p>
+      <div id="error-tips" style="display:none"></div>
+      <button id="error-retry-btn" class="btn btn--primary">Try a Different Photo</button>
+    </div>
+  </section>
+
+  <script src="/js/app.js?v=20260428"></script>
+</body>
+</html>
